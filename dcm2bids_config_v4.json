@@ -71,7 +71,7 @@
 			"criteria": {
 				"SeriesDescription": "*ASL*"
 			},
-			"sidecarChanges": {
+			"sidecar_changes": {
 				"ArterialSpinLabelingType": "PCASL",
 				"LabelingDuration": 1.8,
 				"LabelingDistance": 95,
