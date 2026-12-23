@@ -1,0 +1,4 @@
+# Locus coeruleus FSE scans ("LC FSE T1"), stored with the non-standard suffix _LC so that BIDS apps
+# that select T1-weighted images by suffix (sMRIPrep, fMRIPrep, MRIQC) do not pick them up.
+*_LC.nii.gz
+*_LC.json

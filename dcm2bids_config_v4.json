@@ -85,6 +85,13 @@
 				"VascularCrushing": false,
 				"AcquisitionVoxelSize": [1.875, 1.875, 4]
 			}
+		},
+		{
+			"datatype": "anat",
+			"suffix": "LC",
+			"criteria": {
+				"SeriesDescription": "LC FSE T1"
+			}
 		}
 	]
 }

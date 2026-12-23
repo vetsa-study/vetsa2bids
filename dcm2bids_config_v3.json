@@ -56,6 +56,13 @@
 			"criteria": {
 				"SeriesDescription": "*51*"
 				}
+			},
+		{
+			"datatype": "anat",
+			"suffix": "LC",
+			"criteria": {
+				"SeriesDescription": "LC FSE T1"
 			}
+		}
 	]
 }

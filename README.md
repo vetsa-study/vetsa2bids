@@ -13,9 +13,11 @@ This repository contains scripts and `dcm2bids` configurations for converting Vi
 
 Review the wave-specific configurations against the DICOM metadata for the data being converted before running a large batch.
 
+Waves 3 and 4 also include a locus coeruleus (LC) scan; see [LC scans](#lc-scans-waves-3-and-4).
+
 ## Requirements and setup
 
-The Conda environment is defined in [`environment.yml`](environment.yml) and includes Python 3.10 or later, `dcm2niix`, `dcm2bids`, `nibabel`, `nipype`, and `pandas`.
+The Conda environment is defined in [`environment.yml`](environment.yml) and includes Python 3.10 or later, `dcm2niix`, `dcm2bids`, `nibabel`, `nipype`, `pandas`, and `pydicom` (used by `6_add_lc_scans.py`).
 
 ```bash
 conda env create -f environment.yml
@@ -72,6 +74,26 @@ Run the scripts from this repository with the environment active. Conversion scr
    ```
 
    Omit `--subjects_list` to process every subject directory in the BIDS directory.
+
+6. **Add LC scans to sessions converted before the LC rule existed (waves 3 and 4).** See [LC scans](#lc-scans-waves-3-and-4). The default is a dry run; add `--write` to convert:
+
+   ```bash
+   python 6_add_lc_scans.py --wave 3 4 --bids_dir <bids_directory>
+   python 6_add_lc_scans.py --wave 3 4 --bids_dir <bids_directory> --write --verify
+   ```
+
+## LC scans (waves 3 and 4)
+
+The locus coeruleus scan is a 2D T1-weighted fast spin echo (DICOM series description `LC FSE T1`; 0.43 x 0.43 x 3 mm, 6-8 slices through the brainstem). It is stored as:
+
+```
+sub-<id>/ses-0<w>/anat/sub-<id>_ses-0<w>_LC.nii.gz   (+ .json)
+```
+
+- `_LC` is deliberately **not** a BIDS suffix. BIDS apps such as sMRIPrep, fMRIPrep and MRIQC select T1-weighted images by the `T1w` suffix, so `acq-LC_T1w` would be picked up and used in their T1 processing. With `_LC` they ignore the scan.
+- The BIDS directory needs a `.bidsignore` that lists these files, so the BIDS Validator does not report them. Copy [`bidsignore_template`](bidsignore_template) to `<bids_directory>/.bidsignore` (or add its two patterns to an existing one).
+- New wave 3 and 4 conversions get the scan from the `LC` rule in `dcm2bids_config_v3.json` and `dcm2bids_config_v4.json`.
+- `6_add_lc_scans.py` adds the LC scan to existing sessions but no other file in the BIDS directory are changed. `--verify` compares each image with the copy in `derivatives/lc_marking` (the images used for manual LC marking). Run `python 6_add_lc_scans.py -h` for the DICOM, `lc_marking` and `dcm2bids` path options.
 
 ## Important notes
 
