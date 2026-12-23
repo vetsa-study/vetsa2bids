@@ -8,3 +8,4 @@ dependencies:
   - nibabel>=5.0.1
   - nipype>=1.8.6
   - pandas>=2.1.*
+  - pydicom
